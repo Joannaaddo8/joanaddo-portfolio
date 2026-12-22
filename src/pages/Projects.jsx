@@ -60,7 +60,7 @@ export default function Projects() {
           <p className="note">Screens use sample data.</p>
           <div><button type="button" className="demo-btn" onClick={() => setShowDemo(true)}>▶&nbsp; Watch the demo video with sound (5:33)</button></div>
         </div>
-        <img className="project-media" src="/images/tga-screens.jpg" alt="Platform screens: admin dashboard, site map, notice board, manager dashboard, site staff and sign in" loading="lazy" width="1400" height="840" />
+        <img className="project-media" src="/images/tga-platform-screens.jpg" alt="Platform screens: admin dashboard, site map, notice board, manager dashboard, site staff and sign in" loading="lazy" width="1400" height="715" />
       </article>
 
       <article className="project glow">

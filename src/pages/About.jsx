@@ -41,7 +41,11 @@ export default function About() {
       <div className="wrap"><Link to="/" className="back">← Back to home</Link></div>
       <section className="about">
         <div className="about-photo">
-          <img src="/images/joanna.webp" alt="Joanna Addo" width="800" height="940" />
+          <div className="photo-frame">
+            <div className="glow" aria-hidden="true" />
+            <div className="ring" aria-hidden="true" />
+            <div className="inner"><img src="/images/joanna.webp" alt="Joanna Addo" width="800" height="940" /></div>
+          </div>
         </div>
         <div className="about-text">
           <h2 className="page-title">About <em>me</em></h2>
@@ -76,7 +80,7 @@ export default function About() {
         ))}
       </section>
 
-      <section className="contact wrap">
+      <section className="contact dark-band">
         <h2 className="page-title">Let's <em>talk</em></h2>
         <p className="lead">Hiring for an AI or backend developer? The quickest way to reach me is LinkedIn.</p>
         <div className="buttons">

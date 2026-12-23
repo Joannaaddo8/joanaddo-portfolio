@@ -9,7 +9,7 @@ export default function Header() {
         <NavLink to="/" end className="pill nav-pill">Home</NavLink>
         <NavLink to="/projects" className="pill nav-pill">Projects</NavLink>
         <NavLink to="/about" className="pill nav-pill">About me</NavLink>
-        <a href={links.resume} download="Joanna_Addo_Resume.pdf" className="pill nav-pill">Resume</a>
+        <a href={links.resume} download="Joanna_Addo_Resume.pdf" className="pill nav-pill solid">Resume</a>
       </nav>
     </header>
   );

@@ -12,7 +12,11 @@ export default function Home() {
   return (
     <section className="home">
       <div className="home-photo">
-        <img src="/images/joanna.webp" alt="Joanna Addo" className="float" width="800" height="940" />
+        <div className="photo-frame">
+          <div className="glow" aria-hidden="true" />
+          <div className="ring" aria-hidden="true" />
+          <div className="inner"><img src="/images/joanna.webp" alt="Joanna Addo" width="800" height="940" /></div>
+        </div>
         <h1 className="home-name">Joanna Addo</h1>
         <div className="rule" aria-hidden="true" />
         <p className="tagline">TRAIN IT. BUILD IT. TEST IT.</p>
@@ -37,6 +41,9 @@ export default function Home() {
           <Link to="/about" className="pill">About me</Link>
           <a href={links.github} className="pill" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={links.linkedin} className="pill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <div className="swatches" aria-hidden="true">
+          {["#D3C8F0", "#B9A8E4", "#6A55A8", "#4A3492", "#FF9EBB", "#1C1535"].map((c) => <span key={c} style={{ background: c }} />)}
         </div>
         <p className="small-note">ISTQB® Certified Tester · Open to roles across Canada or remote</p>
       </div>

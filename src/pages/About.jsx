@@ -5,12 +5,12 @@ const jobs = [
   {
     title: "Backend Lead",
     org: "Budtenders Association (co-op placement)",
-    dates: "Oct 2026 – Present",
+    dates: "Oct 2026 – Dec 2026",
     items: [
-      "Lead backend development for a training platform using Node.js, TypeScript, Next.js, Payload CMS and PostgreSQL.",
-      "Review and improve existing code for security, data integrity and reliability.",
-      "Own the automated test suite (Vitest) and use tests to prove that changes work.",
-      "Manage database migrations and ship through reviewed pull requests and a staging environment.",
+      "Led backend development for a training platform using Node.js, TypeScript, Next.js, Payload CMS and PostgreSQL.",
+      "Reviewed and improved existing code for security, data integrity and reliability.",
+      "Owned the automated test suite (Vitest) and used tests to prove that changes work.",
+      "Managed database migrations and shipped through reviewed pull requests and a staging environment.",
     ],
   },
   {

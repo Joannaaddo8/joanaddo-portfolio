@@ -38,7 +38,6 @@ export default function Home() {
         </p>
         <div className="buttons">
           <Link to="/projects" className="pill solid">Explore my projects →</Link>
-          <a href={links.resume} download="Joanna_Addo_Resume.pdf" className="pill solid">Download CV ↓</a>
           <Link to="/about" className="pill">About me</Link>
           <a href={links.github} className="pill" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={links.linkedin} className="pill" target="_blank" rel="noopener noreferrer">LinkedIn</a>

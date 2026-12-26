@@ -69,8 +69,15 @@ export default function Projects() {
           <p className="meta">AI · Personal project · In progress</p>
           <h3>Glowpost</h3>
           <p>An AI assistant for content creators, on iPhone and the web. I wrote the requirements and 181 test cases first, then designed a FastAPI backend with CrewAI agents and a RAG memory in Supabase.</p>
+          <p>So far: the Growth Strategist agent is working, and the Caption Writer is being built.</p>
           <p className="tech">React Native · React + TypeScript · FastAPI · Supabase + pgvector · CrewAI</p>
         </div>
+        <figure className="diagram">
+          <a href="/images/glowpost-ai-agents.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the Glowpost AI agents diagram full size">
+            <img src="/images/glowpost-ai-agents.webp" alt="Glowpost AI agents, planned for version 1: the app sends a request to a FastAPI back end, the Growth Strategist plans the job and briefs five expert agents (Caption Writer, Librarian, Trend Researcher, Angle Coach, Set Builder), each using the creator's memory and a RAG knowledge library in Postgres with pgvector, and each calling its own OpenAI model." loading="lazy" width="2064" height="1808" />
+          </a>
+          <figcaption>The AI agents, as planned for version 1. Tap or click to open it full size.</figcaption>
+        </figure>
       </article>
 
       {showDemo && <DemoModal onClose={() => setShowDemo(false)} />}

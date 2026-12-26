@@ -27,7 +27,7 @@ const jobs = [
   { title: "Customer Service & Marketing Assistant", org: "Garden Cleaners, Scarborough, ON", dates: "Feb 2023 – Dec 2025", items: [] },
 ];
 
-const skills = ["Python", "TensorFlow / Keras", "FastAPI", "PostgreSQL", "SQLAlchemy", "LangGraph · RAG", "React + TypeScript", "Node.js", "Docker", "AWS", "GitHub Actions", "pytest · Vitest"];
+const skills = ["Python", "TensorFlow / Keras", "FastAPI", "PostgreSQL", "SQLAlchemy", "LangGraph · RAG", "OpenAI API", "Gemini API", "React + TypeScript", "Node.js", "Docker", "AWS", "GitHub Actions", "pytest · Vitest"];
 
 const cards = [
   ["Train", "Deep-learning models with TensorFlow/Keras, like a waste classifier at 83.4% accuracy."],

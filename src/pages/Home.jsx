@@ -34,10 +34,11 @@ export default function Home() {
         <p className="summary">
           Full stack developer who took a client platform from requirements to production: React + TypeScript,
           Python/FastAPI, PostgreSQL, Docker on AWS and GitHub Actions CI/CD. Final-semester student in Software
-          Engineering Technology – Artificial Intelligence at Centennial College (GPA 4.07/4.5).
+          Engineering Technology – Artificial Intelligence at Centennial College (GPA 4.15/4.5).
         </p>
         <div className="buttons">
           <Link to="/projects" className="pill solid">Explore my projects →</Link>
+          <a href={links.resume} download="Joanna_Addo_Resume.pdf" className="pill solid">Download CV ↓</a>
           <Link to="/about" className="pill">About me</Link>
           <a href={links.github} className="pill" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={links.linkedin} className="pill" target="_blank" rel="noopener noreferrer">LinkedIn</a>

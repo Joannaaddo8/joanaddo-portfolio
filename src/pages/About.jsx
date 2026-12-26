@@ -69,7 +69,7 @@ export default function About() {
 
           <p className="label">BACKGROUND</p>
           <p>I came to software from a business degree, so I think about the people who use what I build and the business problem behind it.</p>
-          <p className="muted">Software Engineering Technology – Artificial Intelligence, Centennial College (GPA 4.07/4.5, graduating April 2027) · BBA, Sikkim Manipal University · ISTQB® Certified Tester Foundation Level</p>
+          <p className="muted">Software Engineering Technology – Artificial Intelligence, Centennial College (GPA 4.15/4.5, graduating April 2027) · BBA, Sikkim Manipal University · ISTQB® Certified Tester Foundation Level</p>
           <div className="chips">{skills.map((s) => <span key={s}>{s}</span>)}</div>
         </div>
       </section>

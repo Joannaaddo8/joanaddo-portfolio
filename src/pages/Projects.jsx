@@ -40,15 +40,24 @@ export default function Projects() {
           <p className="meta">AI · Personal project · In progress</p>
           <h3>Glowpost</h3>
           <p>An AI assistant for content creators, on iPhone and the web. I wrote the requirements and 181 test cases first, then designed a FastAPI backend with CrewAI agents and a RAG memory in Supabase.</p>
-          <p>So far: the Growth Strategist agent is working, and the Caption Writer is being built.</p>
+          <p>Built so far: the Growth Strategist (it answers creators in the Ask Glowpost chat), the Caption Writer, and two offline graders that check answer quality. The other agents are planned.</p>
           <p className="tech">React Native · React + TypeScript · FastAPI · Supabase + pgvector · CrewAI</p>
         </div>
-        <figure className="diagram">
-          <a href="/images/glowpost-ai-agents.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the Glowpost AI agents diagram full size">
-            <img src="/images/glowpost-ai-agents.webp" alt="Glowpost AI agents, planned for version 1: the app sends a request to a FastAPI back end, the Growth Strategist plans the job and briefs five expert agents (Caption Writer, Librarian, Trend Researcher, Angle Coach, Set Builder), each using the creator's memory and a RAG knowledge library in Postgres with pgvector, and each calling its own OpenAI model." loading="lazy" width="2064" height="1808" />
-          </a>
-          <figcaption>The AI agents, as planned for version 1. Tap or click to open it full size.</figcaption>
-        </figure>
+        <div className="diagrams">
+          <p className="diagrams-title">Design diagrams · tap one to open it full size</p>
+          <div className="diagram-row">
+            {[
+              ["glowpost-architecture", "System architecture", "Glowpost system architecture: iPhone (React Native) and web (React + Vite) apps call a FastAPI back end, which runs the CrewAI team and stores data in Supabase Postgres with pgvector."],
+              ["glowpost-ai-agents", "AI agent architecture", "Glowpost AI agent architecture: the Growth Strategist leads and briefs expert agents, each using the creator's memory and a RAG knowledge library, with offline graders that check answer quality."],
+              ["glowpost-data-model", "Data model", "Glowpost data model: Supabase tables for profiles, onboarding answers, creator voice, weekly plans and the knowledge library, plus the Pydantic shapes the AI returns."],
+            ].map(([file, label, alt]) => (
+              <a key={file} className="diagram-card" href={`/images/${file}.webp`} target="_blank" rel="noopener noreferrer">
+                <img src={`/images/${file}.webp`} alt={alt} loading="lazy" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </article>
 
       <article className="project tga">

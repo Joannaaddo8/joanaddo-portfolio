@@ -120,6 +120,24 @@ const videos = {
 
 const filters = ["All", "AI", "Backend", "Client work"];
 
+// The tech stack drawn as a flow, showing how the parts talk to each other.
+function Flow({ steps, base }) {
+  return (
+    <div className="flow">
+      <p className="built-label">How it fits together</p>
+      <ol className="flow-steps">
+        {steps.map(([name, role], i) => (
+          <li key={name}>
+            {i > 0 && <span className="flow-arrow" aria-hidden="true">⇅</span>}
+            <span className="flow-node"><b>{name}</b><small>{role}</small></span>
+          </li>
+        ))}
+      </ol>
+      {base && <p className="flow-base">{base}</p>}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [video, setVideo] = useState(null);
   const [diagram, setDiagram] = useState(null);
@@ -189,7 +207,7 @@ export default function Projects() {
               <div className="mini-stats">
                 <div><Counter to={181} /><small>test cases written first</small></div>
               </div>
-              <div className="tags"><span>FastAPI</span><span>CrewAI</span><span>RAG · pgvector</span><span>Supabase</span><span>React Native</span><span>React + TypeScript</span></div>
+              <Flow steps={[["React Native · React + TypeScript", "iPhone and web apps"], ["FastAPI", "the API the apps call"], ["CrewAI agents", "Growth Strategist, Caption Writer"], ["Supabase Postgres + pgvector", "data and RAG memory"]]} />
               <div className="btns">
                 <button type="button" className="b b-lilac" onClick={() => setDiagram(diagramSets.glow)}>◧ Architecture diagrams</button>
                 <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
@@ -216,7 +234,7 @@ export default function Projects() {
                 <li>Role-based access for admins, managers and site staff</li>
                 <li>Docker on AWS over HTTPS, CI/CD to staging then one-click production, nightly backups</li>
               </ul>
-              <div className="tags"><span>React + TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker on AWS</span><span>GitHub Actions</span></div>
+              <Flow steps={[["React + TypeScript PWA", "staff phones and office dashboards"], ["FastAPI REST API", "roles, check-ins, photo reports"], ["PostgreSQL 16", "production and staging data"]]} base="Runs in Docker on AWS · GitHub Actions CI/CD · nightly backups" />
               <div className="btns">
                 <button type="button" className="b b-peach-o" onClick={() => setDiagram(diagramSets.tga)}>◧ Architecture diagram</button>
                 <button type="button" className="b b-peach" onClick={() => setVideo(videos.tga)}>▶ Demo video (5:33)</button>
@@ -248,7 +266,7 @@ export default function Projects() {
                 <div><Counter to={83.4} decimals={1} suffix="%" /><small>accuracy on 379 unseen photos</small></div>
                 <div><Counter to={0.815} decimals={3} /><small>macro F1 across all 6 materials</small></div>
               </div>
-              <div className="tags"><span>TensorFlow / Keras</span><span>MobileNetV2</span><span>FastAPI</span><span>LangGraph</span><span>GitHub Actions</span></div>
+              <Flow steps={[["React front end", "built by teammates"], ["FastAPI", "/predict and /chat"], ["MobileNetV2 · TensorFlow/Keras", "image model: photo to material"], ["LangGraph + Keras router", "chatbot: RAG on Toronto's rules"]]} base="Tested and trained in GitHub Actions CI/CD" />
               <div className="btns">
                 <button type="button" className="b b-green-o" onClick={() => setDiagram(diagramSets.srs)}>◧ Architecture &amp; AI diagrams</button>
                 <button type="button" className="b b-green" onClick={() => setVideo(videos.srs)}>▶ Demo video (1:40)</button>

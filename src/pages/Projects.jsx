@@ -126,7 +126,7 @@ export default function Projects() {
   const [filter, setFilter] = useState("All");
   const show = (tags) => filter === "All" || tags.includes(filter);
 
-  // With a mouse, the card tilts towards the pointer like a mirror and a soft shine follows it.
+  // With a mouse, the card tilts towards the pointer like a mirror.
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -136,9 +136,8 @@ export default function Projects() {
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
       c.style.setProperty("--rx", `${((0.5 - y) * 5).toFixed(2)}deg`);
-      c.style.setProperty("--sx", `${(110 - x * 120).toFixed(1)}%`);
     };
-    const leave = (e) => ["--rx", "--ry", "--sx"].forEach((v) => e.currentTarget.style.removeProperty(v));
+    const leave = (e) => ["--rx", "--ry"].forEach((v) => e.currentTarget.style.removeProperty(v));
     cards.forEach((c) => { c.addEventListener("pointermove", move); c.addEventListener("pointerleave", leave); });
     return () => cards.forEach((c) => { c.removeEventListener("pointermove", move); c.removeEventListener("pointerleave", leave); });
   }, [filter]);

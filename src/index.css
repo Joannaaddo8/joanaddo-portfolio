@@ -145,6 +145,8 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
 .srs .mini-stats b { color: #3f6b3a; }
 .srs .tags span { background: rgba(31,51,32,0.1); }
 .srs .b-soon { color: #1f3320; }
+.built { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; }
+.soft-note { font-size: 14px !important; color: #44603f; }
 
 @media (max-width: 860px) {
   .feat { grid-template-columns: 1fr; padding: 26px; }

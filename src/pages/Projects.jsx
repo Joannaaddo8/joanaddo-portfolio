@@ -28,7 +28,7 @@ function VideoModal({ video, onClose }) {
           <span>{video.title}</span>
           <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Close video">×</button>
         </div>
-        <video src={video.src} controls autoPlay playsInline preload="metadata" />
+        <video src={video.src} poster={video.poster} controls autoPlay playsInline preload="metadata" />
       </div>
     </div>
   );
@@ -104,7 +104,7 @@ const glowDiagrams = [
 
 const videos = {
   tga: { src: "/media/teamwork-global-demo.mp4", title: "Site and workforce management platform: demo" },
-  srs: { src: "/media/smart-recycler-demo.mp4", title: "Smart Recycling Sorter: demo" },
+  srs: { src: "/media/smart-recycler-demo.mp4", poster: "/images/srs-demo-cover.jpg", title: "Smart Recycling Sorter: demo" },
 };
 
 const filters = ["All", "AI", "Backend", "Client work"];
@@ -183,20 +183,27 @@ export default function Projects() {
         {show(["AI"]) && (
           <Reveal as="article" className="pcard srs">
             <button type="button" className="pcard-media" onClick={() => setVideo(videos.srs)} aria-label="Play the Smart Recycling Sorter demo video">
-              <img src="/images/srs-home.jpg" alt="Smart Recycling Sorter home screen: Know before you throw" loading="lazy" width="1400" height="875" />
+              <img src="/images/srs-demo-cover.jpg" alt="Demo still: the app classifies a bottle as plastic, 68% confident" loading="lazy" width="1280" height="720" />
               <span className="play">▶</span>
             </button>
             <div className="pcard-text">
               <p className="meta">AI · School project · Team lead of 6 · Centennial College, Fall 2026</p>
               <h3>Smart Recycling Sorter</h3>
-              <p>Snap a photo of household waste and the app names the material and tells you which Toronto bin it goes in. I led the team and built the image model. Teammates built the backend, frontend and Gemini features.</p>
+              <p>Snap a photo of your trash and the app tells you which Toronto bin it goes in. I led a team of 6, shared out the work, and built the AI behind it.</p>
+              <ul className="built">
+                <li>Chose the data source and finished the data transformation</li>
+                <li>Built and trained the image model (MobileNetV2 with transfer learning) to sort waste into 6 materials</li>
+                <li>Set up CI/CD in GitHub Actions that retests the model and API on every pull request</li>
+                <li>Built the chatbot: RAG on Toronto's waste rules, with a neural-network router that turns away off-topic questions</li>
+              </ul>
+              <p className="soft-note">Next: teach it organic waste, and more real-life photos, since crumpled paper still fools it. Teammates built the backend, the front end and the data extraction.</p>
               <div className="mini-stats">
                 <div><Counter to={83.4} decimals={1} suffix="%" /><small>accuracy on 379 unseen photos</small></div>
-                <div><Counter to={47} /><small>automated checks on every pull request</small></div>
+                <div><Counter to={0.815} decimals={3} /><small>macro F1 across all 6 materials</small></div>
               </div>
               <div className="tags"><span>TensorFlow / Keras</span><span>MobileNetV2</span><span>FastAPI</span><span>LangGraph</span><span>GitHub Actions</span></div>
               <div className="btns">
-                <button type="button" className="b b-green" onClick={() => setVideo(videos.srs)}>▶ Demo video</button>
+                <button type="button" className="b b-green" onClick={() => setVideo(videos.srs)}>▶ Demo video (1:40)</button>
                 <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
               </div>
             </div>

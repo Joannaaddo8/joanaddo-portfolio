@@ -140,7 +140,7 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
 .arrow { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--purple); background: var(--purple); color: #fff; font: 700 20px var(--sans); cursor: pointer; transition: transform .2s, opacity .2s; }
 .arrow:hover:not(:disabled) { transform: translateY(-2px); }
 .arrow:disabled { opacity: .35; cursor: default; background: transparent; color: var(--purple); }
-.pgrid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 6px 4px 22px; margin: -6px -4px -22px; scrollbar-width: none; }
+.pgrid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 18px 12px 26px; margin: -18px -12px -26px; scrollbar-width: none; }
 .pgrid::-webkit-scrollbar { display: none; }
 .pgrid:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-radius: 28px; }
 .pgrid > * { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; min-width: 0; }

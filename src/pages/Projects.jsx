@@ -107,8 +107,9 @@ const diagramSets = {
   tga: { title: "Site and workforce platform: system architecture", list: [
     { file: "tga-architecture", label: "System architecture", alt: "Workforce platform architecture: site staff on phones and office users on laptops reach a Caddy HTTPS front door on an AWS Lightsail server, which runs production and staging web and API containers backed by PostgreSQL with nightly backups. A GitHub Actions pipeline tests every pull request, builds images and deploys to staging, then production in one click." },
   ] },
-  srs: { title: "Smart Recycling Sorter: system architecture", list: [
+  srs: { title: "Smart Recycling Sorter: design diagrams", list: [
     { file: "srs-architecture", label: "System architecture", alt: "Smart Recycling Sorter architecture: a React front end calls a FastAPI back end with three parts: the MobileNetV2 image model, Gemini disposal tips, and a LangGraph recycling assistant whose neural-network router sends questions to RAG search, project facts or a polite fallback. GitHub Actions tests every pull request." },
+    { file: "srs-ai-models", label: "AI models", alt: "Smart Recycling Sorter AI models. Image model: TrashNet photos split 1,769 train, 379 validation, 379 test; augmentation; MobileNetV2 pretrained on ImageNet with a new dropout and softmax head for 6 materials; two-phase training (head, then fine-tuning the top 30 layers); 83.4% test accuracy, macro F1 0.815. Assistant: MiniLM embedding into a Keras router (dense 64, dropout, softmax over 3 routes, 86% on test questions) that LangGraph uses to choose RAG search, project facts or a fallback." },
   ] },
 };
 
@@ -124,6 +125,23 @@ export default function Projects() {
   const [diagram, setDiagram] = useState(null);
   const [filter, setFilter] = useState("All");
   const show = (tags) => filter === "All" || tags.includes(filter);
+
+  // With a mouse, the card tilts towards the pointer like a mirror and a soft shine follows it.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = [...document.querySelectorAll(".pcard")];
+    const move = (e) => {
+      const c = e.currentTarget, r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
+      c.style.setProperty("--rx", `${((0.5 - y) * 5).toFixed(2)}deg`);
+      c.style.setProperty("--sx", `${(110 - x * 120).toFixed(1)}%`);
+    };
+    const leave = (e) => ["--rx", "--ry", "--sx"].forEach((v) => e.currentTarget.style.removeProperty(v));
+    cards.forEach((c) => { c.addEventListener("pointermove", move); c.addEventListener("pointerleave", leave); });
+    return () => cards.forEach((c) => { c.removeEventListener("pointermove", move); c.removeEventListener("pointerleave", leave); });
+  }, [filter]);
 
   // On touch screens, the card in the middle of the screen comes forward.
   useEffect(() => {
@@ -233,7 +251,7 @@ export default function Projects() {
               </div>
               <div className="tags"><span>TensorFlow / Keras</span><span>MobileNetV2</span><span>FastAPI</span><span>LangGraph</span><span>GitHub Actions</span></div>
               <div className="btns">
-                <button type="button" className="b b-green-o" onClick={() => setDiagram(diagramSets.srs)}>◧ Architecture diagram</button>
+                <button type="button" className="b b-green-o" onClick={() => setDiagram(diagramSets.srs)}>◧ Architecture &amp; AI diagrams</button>
                 <button type="button" className="b b-green" onClick={() => setVideo(videos.srs)}>▶ Demo video (1:40)</button>
                 <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
               </div>

@@ -104,6 +104,9 @@ const glowDiagrams = [
 
 const diagramSets = {
   glow: { title: "Glowpost design diagrams", list: glowDiagrams },
+  tga: { title: "Site and workforce platform: system architecture", list: [
+    { file: "tga-architecture", label: "System architecture", alt: "Workforce platform architecture: site staff on phones and office users on laptops reach a Caddy HTTPS front door on an AWS Lightsail server, which runs production and staging web and API containers backed by PostgreSQL with nightly backups. A GitHub Actions pipeline tests every pull request, builds images and deploys to staging, then production in one click." },
+  ] },
   srs: { title: "Smart Recycling Sorter: system architecture", list: [
     { file: "srs-architecture", label: "System architecture", alt: "Smart Recycling Sorter architecture: a React front end calls a FastAPI back end with three parts: the MobileNetV2 image model, Gemini disposal tips, and a LangGraph recycling assistant whose neural-network router sends questions to RAG search, project facts or a polite fallback. GitHub Actions tests every pull request." },
   ] },
@@ -198,6 +201,7 @@ export default function Projects() {
               </ul>
               <div className="tags"><span>React + TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker on AWS</span><span>GitHub Actions</span></div>
               <div className="btns">
+                <button type="button" className="b b-peach-o" onClick={() => setDiagram(diagramSets.tga)}>◧ Architecture diagram</button>
                 <button type="button" className="b b-peach" onClick={() => setVideo(videos.tga)}>▶ Demo video (5:33)</button>
               </div>
               <p className="note">Screens use sample data.</p>

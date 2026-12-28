@@ -112,7 +112,6 @@ const filters = ["All", "AI", "Backend", "Client work"];
 export default function Projects() {
   const [video, setVideo] = useState(null);
   const [diagram, setDiagram] = useState(null);
-  const [tab, setTab] = useState(0);
   const [filter, setFilter] = useState("All");
   const show = (tags) => filter === "All" || tags.includes(filter);
 
@@ -128,39 +127,29 @@ export default function Projects() {
         ))}
       </div>
 
-      {show(["AI", "Backend"]) && (
-        <Reveal as="article" className="feat glow">
-          <div className="feat-text">
-            <span className="badge">Featured · In progress</span>
-            <h3>Glowpost</h3>
-            <p>An AI assistant for content creators, on iPhone and the web. I wrote the requirements and 181 test cases first, then designed a FastAPI backend with CrewAI agents and a RAG memory in Supabase.</p>
-            <p className="soft">Built so far: the Growth Strategist (it answers creators in the Ask Glowpost chat), the Caption Writer, and two offline graders that check answer quality. The other agents are planned.</p>
-            <div className="mini-stats">
-              <div><Counter to={181} /><small>test cases written first</small></div>
-            </div>
-            <div className="tags"><span>FastAPI</span><span>CrewAI</span><span>RAG · pgvector</span><span>Supabase</span><span>React Native</span><span>React + TypeScript</span></div>
-            <div className="btns">
-              <button type="button" className="b b-lilac" onClick={() => setDiagram(tab)}>◧ Architecture diagrams</button>
-              <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
-              <span className="b b-soon" aria-disabled="true">▶ Demo video · soon</span>
-            </div>
-          </div>
-          <img className="feat-media" src="/images/glowpost.jpg" alt="Glowpost sign-in screens on laptop and phone" loading="lazy" width="900" height="470" />
-          <div className="hood">
-            <p className="hood-title">Under the hood</p>
-            <div className="tabs" role="tablist">
-              {glowDiagrams.map((d, n) => (
-                <button key={d.file} type="button" role="tab" aria-selected={n === tab} className={n === tab ? "on" : ""} onClick={() => setTab(n)}>{d.label}</button>
-              ))}
-            </div>
-            <button type="button" className="hood-img" onClick={() => setDiagram(tab)} aria-label={`Open the ${glowDiagrams[tab].label} diagram`}>
-              <img key={glowDiagrams[tab].file} src={`/images/${glowDiagrams[tab].file}.webp`} alt={glowDiagrams[tab].alt} loading="lazy" />
-            </button>
-          </div>
-        </Reveal>
-      )}
-
       <div className="pgrid">
+        {show(["AI", "Backend"]) && (
+          <Reveal as="article" className="pcard glow">
+            <button type="button" className="pcard-media" onClick={() => setDiagram(0)} aria-label="Open the Glowpost architecture diagrams">
+              <img src="/images/glowpost.jpg" alt="Glowpost sign-in screens on laptop and phone" loading="lazy" width="900" height="470" />
+            </button>
+            <div className="pcard-text">
+              <p className="meta">AI · Personal project · In progress</p>
+              <h3>Glowpost</h3>
+              <p>An AI assistant for content creators, on iPhone and the web. I wrote the requirements and 181 test cases first, then designed a FastAPI backend with CrewAI agents and a RAG memory in Supabase.</p>
+              <p className="soft">Built so far: the Growth Strategist (it answers creators in the Ask Glowpost chat), the Caption Writer, and two offline graders that check answer quality. The other agents are planned.</p>
+              <div className="mini-stats">
+                <div><Counter to={181} /><small>test cases written first</small></div>
+              </div>
+              <div className="tags"><span>FastAPI</span><span>CrewAI</span><span>RAG · pgvector</span><span>Supabase</span><span>React Native</span><span>React + TypeScript</span></div>
+              <div className="btns">
+                <button type="button" className="b b-lilac" onClick={() => setDiagram(0)}>◧ Architecture diagrams</button>
+                <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
+                <span className="b b-soon" aria-disabled="true">▶ Demo video · soon</span>
+              </div>
+            </div>
+          </Reveal>
+        )}
         {show(["Backend", "Client work"]) && (
           <Reveal as="article" className="pcard tga">
             <button type="button" className="pcard-media" onClick={() => setVideo(videos.tga)} aria-label="Play the platform demo video">

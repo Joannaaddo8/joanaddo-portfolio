@@ -34,19 +34,19 @@ function VideoModal({ video, onClose }) {
   );
 }
 
-function DiagramModal({ diagrams, start, onClose }) {
+function DiagramModal({ title, diagrams, start, onClose }) {
   const closeRef = useModal(onClose);
   const [i, setI] = useState(start);
   const d = diagrams[i];
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label="Glowpost design diagrams" onClick={onClose}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="modal-inner wide" onClick={(e) => e.stopPropagation()}>
         <div className="modal-bar">
-          <div className="tabs" role="tablist">
+          {diagrams.length === 1 ? <span>{title}</span> : <div className="tabs" role="tablist">
             {diagrams.map((x, n) => (
               <button key={x.file} type="button" role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => setI(n)}>{x.label}</button>
             ))}
-          </div>
+          </div>}
           <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Close diagrams">×</button>
         </div>
         <a className="diagram-full" href={`/images/${d.file}.webp`} target="_blank" rel="noopener noreferrer" title="Open full size in a new tab">
@@ -102,6 +102,13 @@ const glowDiagrams = [
   { file: "glowpost-data-model", label: "Data model", alt: "Glowpost data model: Supabase tables for profiles, onboarding answers, creator voice, weekly plans and the knowledge library, plus the Pydantic shapes the AI returns." },
 ];
 
+const diagramSets = {
+  glow: { title: "Glowpost design diagrams", list: glowDiagrams },
+  srs: { title: "Smart Recycling Sorter: system architecture", list: [
+    { file: "srs-architecture", label: "System architecture", alt: "Smart Recycling Sorter architecture: a React front end calls a FastAPI back end with three parts: the MobileNetV2 image model, Gemini disposal tips, and a LangGraph recycling assistant whose neural-network router sends questions to RAG search, project facts or a polite fallback. GitHub Actions tests every pull request." },
+  ] },
+};
+
 const videos = {
   tga: { src: "/media/teamwork-global-demo.mp4", title: "Site and workforce management platform: demo" },
   srs: { src: "/media/smart-recycler-demo.mp4", poster: "/images/srs-demo-cover.jpg", title: "Smart Recycling Sorter: demo" },
@@ -114,6 +121,20 @@ export default function Projects() {
   const [diagram, setDiagram] = useState(null);
   const [filter, setFilter] = useState("All");
   const show = (tags) => filter === "All" || tags.includes(filter);
+
+  // On touch screens, the card in the middle of the screen comes forward.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const cards = [...document.querySelectorAll(".pcard")];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.setAttribute("data-active", "");
+        else e.target.removeAttribute("data-active");
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [filter]);
 
   return (
     <section className="projects">
@@ -130,20 +151,27 @@ export default function Projects() {
       <div className="pgrid">
         {show(["AI", "Backend"]) && (
           <Reveal as="article" className="pcard glow">
-            <button type="button" className="pcard-media" onClick={() => setDiagram(0)} aria-label="Open the Glowpost architecture diagrams">
+            <button type="button" className="pcard-media" onClick={() => setDiagram(diagramSets.glow)} aria-label="Open the Glowpost architecture diagrams">
               <img src="/images/glowpost.jpg" alt="Glowpost sign-in screens on laptop and phone" loading="lazy" width="900" height="470" />
             </button>
             <div className="pcard-text">
               <p className="meta">AI · Personal project · In progress</p>
               <h3>Glowpost</h3>
               <p>An AI assistant for content creators, on iPhone and the web. I wrote the requirements and 181 test cases first, then designed a FastAPI backend with CrewAI agents and a RAG memory in Supabase.</p>
-              <p className="soft">Built so far: the Growth Strategist (it answers creators in the Ask Glowpost chat), the Caption Writer, and two offline graders that check answer quality. The other agents are planned.</p>
+              <p className="built-label">Built so far</p>
+              <ul className="built">
+                <li>Growth Strategist agent that answers creators in the Ask Glowpost chat</li>
+                <li>Caption Writer agent</li>
+                <li>Two offline graders that check answer quality</li>
+                <li>System, AI agent and data model designs (see the diagrams)</li>
+              </ul>
+              <p className="soft-note">Next: the other planned agents, a live app and a demo video.</p>
               <div className="mini-stats">
                 <div><Counter to={181} /><small>test cases written first</small></div>
               </div>
               <div className="tags"><span>FastAPI</span><span>CrewAI</span><span>RAG · pgvector</span><span>Supabase</span><span>React Native</span><span>React + TypeScript</span></div>
               <div className="btns">
-                <button type="button" className="b b-lilac" onClick={() => setDiagram(0)}>◧ Architecture diagrams</button>
+                <button type="button" className="b b-lilac" onClick={() => setDiagram(diagramSets.glow)}>◧ Architecture diagrams</button>
                 <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
                 <span className="b b-soon" aria-disabled="true">▶ Demo video · soon</span>
               </div>
@@ -159,7 +187,15 @@ export default function Projects() {
             <div className="pcard-text">
               <p className="meta">Full stack · Client work · Teamwork Global Associates, 2026</p>
               <h3>Site and workforce management platform</h3>
-              <p>From requirements to production: I gathered the requirements, then designed, built and deployed the web app, the API and the database. Site staff check in with GPS and a selfie; managers see dashboards and a live site map.</p>
+              <p>The client had sites in several regions and no day-to-day view of who was on site or which site needed attention. I gathered the requirements from their managers, then designed, built and deployed the platform.</p>
+              <p className="built-label">What I built</p>
+              <ul className="built">
+                <li>GPS and selfie check-in, with late or out-of-area check-ins flagged</li>
+                <li>Daily photo reports that managers approve or send back</li>
+                <li>Admin and manager dashboards with a live site map, and urgent notices to staff phones</li>
+                <li>Role-based access for admins, managers and site staff</li>
+                <li>Docker on AWS over HTTPS, CI/CD to staging then one-click production, nightly backups</li>
+              </ul>
               <div className="tags"><span>React + TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker on AWS</span><span>GitHub Actions</span></div>
               <div className="btns">
                 <button type="button" className="b b-peach" onClick={() => setVideo(videos.tga)}>▶ Demo video (5:33)</button>
@@ -179,6 +215,7 @@ export default function Projects() {
               <p className="meta">AI · School project · Team lead of 6 · Centennial College, Fall 2026</p>
               <h3>Smart Recycling Sorter</h3>
               <p>Snap a photo of your trash and the app tells you which Toronto bin it goes in. I led a team of 6, shared out the work, and built the AI behind it.</p>
+              <p className="built-label">What I built</p>
               <ul className="built">
                 <li>Chose the data source and finished the data transformation</li>
                 <li>Built and trained the image model (MobileNetV2 with transfer learning) to sort waste into 6 materials</li>
@@ -192,6 +229,7 @@ export default function Projects() {
               </div>
               <div className="tags"><span>TensorFlow / Keras</span><span>MobileNetV2</span><span>FastAPI</span><span>LangGraph</span><span>GitHub Actions</span></div>
               <div className="btns">
+                <button type="button" className="b b-green-o" onClick={() => setDiagram(diagramSets.srs)}>◧ Architecture diagram</button>
                 <button type="button" className="b b-green" onClick={() => setVideo(videos.srs)}>▶ Demo video (1:40)</button>
                 <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
               </div>
@@ -201,7 +239,7 @@ export default function Projects() {
       </div>
 
       {video && <VideoModal video={video} onClose={() => setVideo(null)} />}
-      {diagram !== null && <DiagramModal diagrams={glowDiagrams} start={diagram} onClose={() => setDiagram(null)} />}
+      {diagram && <DiagramModal title={diagram.title} diagrams={diagram.list} start={0} onClose={() => setDiagram(null)} />}
     </section>
   );
 }

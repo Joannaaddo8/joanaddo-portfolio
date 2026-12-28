@@ -127,7 +127,19 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
 .hood-img img { width: 100%; height: 340px; object-fit: contain; display: block; animation: fadeIn .4s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-.pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: stretch; }
+.slider { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.slider-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: -58px; }
+.arrow { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--purple); background: var(--purple); color: #fff; font: 700 20px var(--sans); cursor: pointer; transition: transform .2s, opacity .2s; }
+.arrow:hover:not(:disabled) { transform: translateY(-2px); }
+.arrow:disabled { opacity: .35; cursor: default; background: transparent; color: var(--purple); }
+.pgrid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 6px 4px 22px; margin: -6px -4px -22px; scrollbar-width: none; }
+.pgrid::-webkit-scrollbar { display: none; }
+.pgrid:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-radius: 28px; }
+.pgrid > * { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; min-width: 0; }
+.has-more .pgrid > * { flex-basis: calc((100% - 56px) / 3.15); }
+.pgrid.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.pgrid.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 92%, transparent); }
+.pgrid.fade-l:not(.fade-r) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%); mask-image: linear-gradient(90deg, transparent, #000 6%); }
 .pcard { border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 40px rgba(31,24,56,0.25); transition: transform .3s ease, box-shadow .3s ease, opacity .7s ease; }
 .pcard.in:hover { transform: translateY(-6px); box-shadow: 0 26px 56px rgba(31,24,56,0.32); }
 .pcard-media { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
@@ -156,7 +168,8 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
   .feat h3 { font-size: 36px; }
   .feat-media { order: -1; }
   .hood-img img { height: 220px; }
-  .pgrid { grid-template-columns: 1fr; }
+  .pgrid > *, .has-more .pgrid > * { flex-basis: 86%; }
+  .slider-nav { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }

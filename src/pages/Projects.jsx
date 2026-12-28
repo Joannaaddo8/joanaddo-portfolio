@@ -96,6 +96,50 @@ function Reveal({ as: Tag = "div", className = "", children, ...rest }) {
   return <Tag ref={ref} className={`${className} reveal${shown ? " in" : ""}`} {...rest}>{children}</Tag>;
 }
 
+function Slider({ children }) {
+  const ref = useRef(null);
+  const [state, setState] = useState({ more: false, start: true, end: true });
+  const update = () => {
+    const el = ref.current;
+    if (!el) return;
+    const more = el.scrollWidth > el.clientWidth + 4;
+    setState({ more, start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(() => {
+    const el = ref.current;
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    [...el.children].forEach((c) => ro.observe(c));
+    el.addEventListener("scroll", update, { passive: true });
+    return () => { ro.disconnect(); el.removeEventListener("scroll", update); };
+  });
+  const go = (dir) => {
+    const el = ref.current;
+    const card = el.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth;
+    el.scrollBy({ left: dir * step, behavior: reduceMotion() ? "auto" : "smooth" });
+  };
+  const onKey = (e) => {
+    if (e.target !== ref.current) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  };
+  return (
+    <div className={`slider${state.more ? " has-more" : ""}`}>
+      {state.more && (
+        <div className="slider-nav">
+          <button type="button" className="arrow" onClick={() => go(-1)} disabled={state.start} aria-label="Previous projects">←</button>
+          <button type="button" className="arrow" onClick={() => go(1)} disabled={state.end} aria-label="More projects">→</button>
+        </div>
+      )}
+      <div ref={ref} className={`pgrid${state.end ? "" : " fade-r"}${state.start ? "" : " fade-l"}`} role="region" aria-label="Projects" tabIndex={state.more ? 0 : -1} onKeyDown={onKey}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 const glowDiagrams = [
   { file: "glowpost-architecture", label: "System architecture", alt: "Glowpost system architecture: iPhone (React Native) and web (React + Vite) apps call a FastAPI back end, which runs the CrewAI team and stores data in Supabase Postgres with pgvector." },
   { file: "glowpost-ai-agents", label: "AI agents", alt: "Glowpost AI agent architecture: the Growth Strategist leads and briefs expert agents, each using the creator's memory and a RAG knowledge library, with offline graders that check answer quality." },
@@ -127,7 +171,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="pgrid">
+      <Slider>
         {show(["AI", "Backend"]) && (
           <Reveal as="article" className="pcard glow">
             <button type="button" className="pcard-media" onClick={() => setDiagram(0)} aria-label="Open the Glowpost architecture diagrams">
@@ -198,7 +242,7 @@ export default function Projects() {
             </div>
           </Reveal>
         )}
-      </div>
+      </Slider>
 
       {video && <VideoModal video={video} onClose={() => setVideo(null)} />}
       {diagram !== null && <DiagramModal diagrams={glowDiagrams} start={diagram} onClose={() => setDiagram(null)} />}

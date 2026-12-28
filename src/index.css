@@ -284,3 +284,13 @@ body { background-image: radial-gradient(45% 55% at 4% 6%, rgba(122,80,196,0.45)
   @keyframes card-rise { 0% { transform: translateY(0) scale(1) rotateX(10deg); } 60% { transform: translateY(-30px) scale(1.055) rotateX(-3deg); } 100% { transform: translateY(-26px) scale(1.05) rotateX(0); } }
 }
 @media (prefers-reduced-motion: reduce) { .pcard.in[data-active] { animation: none; } }
+/* glowing project names */
+.pcard h3 { animation: title-glow 3.2s ease-in-out infinite alternate; }
+.glow h3 { color: #fff4fa; --g1: rgba(255,158,199,0.85); --g2: rgba(198,120,255,0.55); }
+.tga h3 { color: #fff7ec; --g1: rgba(243,178,122,0.85); --g2: rgba(255,214,150,0.45); }
+.srs h3 { color: #1d4a1a; --g1: rgba(95,190,80,0.55); --g2: rgba(140,220,120,0.35); }
+@keyframes title-glow {
+  from { text-shadow: 0 0 6px var(--g1), 0 0 16px var(--g2); }
+  to { text-shadow: 0 0 10px var(--g1), 0 0 26px var(--g2), 0 0 42px var(--g2); }
+}
+@media (prefers-reduced-motion: reduce) { .pcard h3 { animation: none; text-shadow: 0 0 8px var(--g1), 0 0 20px var(--g2); } }

@@ -233,6 +233,25 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
   .about-photo { position: static; }
 }
 
+/* stack flow inside the project cards */
+.flow { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; }
+.flow-steps li { display: flex; flex-direction: column; align-items: center; }
+.flow-arrow { font-size: 18px; line-height: 1; padding: 4px 0; opacity: .75; }
+.flow-node { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); }
+.flow-node b { font-size: 15px; }
+.flow-node small { font-size: 13px; opacity: .85; }
+.srs .flow-node { background: rgba(31,51,32,0.07); border-color: rgba(31,51,32,0.16); }
+.flow-base { margin: 0 !important; font-size: 14px !important; font-weight: 600; opacity: .9; text-align: center; }
+.flow + .btns { margin-top: 6px; }
+
+/* on a computer, a card's text scrolls inside the card under the mouse */
+@media (min-width: 861px) and (hover: hover) {
+  .pcard { height: max(600px, calc(100vh - 110px)); }
+  .pcard-text { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.35) transparent; }
+  .srs .pcard-text { scrollbar-color: rgba(31,51,32,0.35) transparent; }
+}
+
 /* ===== Rich plum theme (Dec 2026). Delete this block to go back to the light lavender look. ===== */
 :root {
   --bg: #2A1740; --card: #3B2459; --ink: #F7F2FF; --ink-soft: #E6DCFA; --muted: #CDBFEA;
@@ -252,3 +271,16 @@ body { background-image: radial-gradient(45% 55% at 4% 6%, rgba(122,80,196,0.45)
 .pcard.in:hover, .pcard.in:focus-within, .pcard.in[data-active] { box-shadow: 0 46px 90px rgba(8,2,18,0.7); }
 .dark-band { background: linear-gradient(160deg, #1C0F2E, #140A22); border: 1px solid rgba(205,177,255,0.18); }
 .glow, .tga { outline: 1px solid rgba(255,255,255,0.08); outline-offset: -1px; }
+.projects .lead, .lead { color: #EFE7FF; font-size: 19px; font-weight: 500; }
+/* the card you're on rises; the others settle back and dim */
+.pcard.in:hover, .pcard.in:focus-within, .pcard.in[data-active] { transform: translateY(-26px) scale(1.05) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.pcard { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, opacity .7s ease, filter .35s ease; }
+.pgrid:hover .pcard.in:not(:hover), .pgrid:has(.pcard[data-active]) .pcard.in:not([data-active]) { transform: translateY(10px) scale(0.965); filter: brightness(0.72) saturate(0.85); }
+@media (prefers-reduced-motion: reduce) {
+  .pcard.in:hover, .pcard.in:focus-within, .pcard.in[data-active], .pgrid:hover .pcard.in:not(:hover) { transform: none; }
+}
+@media (hover: none) {
+  .pcard.in[data-active] { animation: card-rise .6s cubic-bezier(.2,.7,.2,1); }
+  @keyframes card-rise { 0% { transform: translateY(0) scale(1) rotateX(10deg); } 60% { transform: translateY(-30px) scale(1.055) rotateX(-3deg); } 100% { transform: translateY(-26px) scale(1.05) rotateX(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .pcard.in[data-active] { animation: none; } }

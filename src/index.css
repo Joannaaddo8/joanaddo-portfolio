@@ -315,3 +315,13 @@ body { background-image: radial-gradient(45% 55% at 4% 6%, rgba(122,80,196,0.45)
   .modal .tabs button { padding: 6px 12px; font-size: 13px; }
   .shot-nav { width: 38px; height: 38px; font-size: 22px; }
 }
+
+/* resume page */
+.resume-page { max-width: 1000px; margin: 0 auto; padding: 24px 24px 72px; display: flex; flex-direction: column; gap: 22px; }
+.resume-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.resume-head .lead { margin: 8px 0 0; }
+.resume-head .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.resume-sheet { display: block; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(8,2,18,0.6); cursor: zoom-in; }
+.resume-sheet img { display: block; width: 100%; height: auto; }
+.resume-hint { text-align: center; }
+@media (max-width: 700px) { .resume-page { padding: 16px 12px 56px; } .resume-head .buttons .pill { flex: 1 1 auto; } }

@@ -34,10 +34,20 @@ function VideoModal({ video, onClose }) {
   );
 }
 
-function DiagramModal({ title, diagrams, start, onClose }) {
+function DiagramModal({ title, diagrams, start, onClose, screens }) {
   const closeRef = useModal(onClose);
   const [i, setI] = useState(start);
   const d = diagrams[i];
+  const src = d.src || `/images/${d.file}.webp`;
+  useEffect(() => {
+    if (!screens) return;
+    const onKey = (e) => {
+      if (e.key === "ArrowRight") setI((n) => (n + 1) % diagrams.length);
+      if (e.key === "ArrowLeft") setI((n) => (n - 1 + diagrams.length) % diagrams.length);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [screens, diagrams.length]);
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="modal-inner wide" onClick={(e) => e.stopPropagation()}>
@@ -47,12 +57,20 @@ function DiagramModal({ title, diagrams, start, onClose }) {
               <button key={x.file} type="button" role="tab" aria-selected={n === i} className={n === i ? "on" : ""} onClick={() => setI(n)}>{x.label}</button>
             ))}
           </div>}
-          <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Close diagrams">×</button>
+          <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label={screens ? "Close screenshots" : "Close diagrams"}>×</button>
         </div>
-        <a className="diagram-full" href={`/images/${d.file}.webp`} target="_blank" rel="noopener noreferrer" title="Open full size in a new tab">
-          <img src={`/images/${d.file}.webp`} alt={d.alt} />
-        </a>
-        <p className="modal-hint">Tap the diagram to open it full size.</p>
+        {screens ? (
+          <div className="shot-stage">
+            <button type="button" className="shot-nav prev" onClick={() => setI((n) => (n - 1 + diagrams.length) % diagrams.length)} aria-label="Previous screenshot">‹</button>
+            <img key={d.file} className={d.phone ? "shot phone" : "shot"} src={src} alt={d.alt} />
+            <button type="button" className="shot-nav next" onClick={() => setI((n) => (n + 1) % diagrams.length)} aria-label="Next screenshot">›</button>
+          </div>
+        ) : (
+          <a className="diagram-full" href={src} target="_blank" rel="noopener noreferrer" title="Open full size in a new tab">
+            <img src={src} alt={d.alt} />
+          </a>
+        )}
+        <p className="modal-hint">{screens ? `${i + 1} of ${diagrams.length} · ${d.caption} Sample content.` : "Tap the diagram to open it full size."}</p>
       </div>
     </div>
   );
@@ -101,6 +119,15 @@ const glowDiagrams = [
   { file: "glowpost-ai-agents", label: "AI agents", alt: "Glowpost AI agent architecture: the Growth Strategist leads and briefs expert agents, each using the creator's memory and a RAG knowledge library, with offline graders that check answer quality." },
   { file: "glowpost-data-model", label: "Data model", alt: "Glowpost data model: Supabase tables for profiles, onboarding answers, creator voice, weekly plans and the knowledge library, plus the Pydantic shapes the AI returns." },
 ];
+
+const gs = (file, label, caption, alt, phone) => ({ file, label, caption, alt, phone, src: `/images/glowpost-screens/${file}.webp` });
+const glowScreens = { title: "Glowpost app screens", screens: true, list: [
+  gs("home-laptop", "Home", "Home: today's posts, a countdown to the next one, and a fresh idea to swipe.", "Glowpost home screen on a laptop: today's three planned posts, a countdown ring to the next post, a week bar showing 21 posts planned, a swipeable fresh idea card, and an Ask Glowpost bar for the Growth Strategist."),
+  gs("sign-in-laptop", "Sign in", "Sign in with Apple, Google or email.", "Glowpost sign-in screen on a laptop: the glowing G logo and the line Glow it. Post it., beside a sign-in form with Apple, Google and email options."),
+  gs("content-pillars-laptop", "Content pillars", "Content pillars the AI suggests from the creator's onboarding answers.", "Glowpost content pillars screen: four suggested themes, each with why it fits and post ideas, and a one-line positioning statement to approve."),
+  gs("plan-week-laptop", "Plan the week", "The week plan the Growth Strategist suggests from those pillars.", "Glowpost Plan the week screen: a seven-day strip and today's three suggested posts with times, platforms and content pillars."),
+  gs("home-phone", "Home on phone", "The same home screen on iPhone.", "Glowpost home screen on a phone: today's posts, the next-post countdown ring, the Ask Glowpost bar and a fresh idea card.", true),
+] };
 
 const diagramSets = {
   glow: { title: "Glowpost design diagrams", list: glowDiagrams },
@@ -189,8 +216,8 @@ export default function Projects() {
       <div className="pgrid">
         {show(["AI", "Backend"]) && (
           <Reveal as="article" className="pcard glow">
-            <button type="button" className="pcard-media" onClick={() => setDiagram(diagramSets.glow)} aria-label="Open the Glowpost architecture diagrams">
-              <img src="/images/glowpost.jpg" alt="Glowpost sign-in screens on laptop and phone" loading="lazy" width="900" height="470" />
+            <button type="button" className="pcard-media" onClick={() => setDiagram(glowScreens)} aria-label="Open the Glowpost app screenshots">
+              <img src="/images/glowpost-screens/home-card.webp" alt="Glowpost home screen on a laptop" loading="lazy" width="960" height="600" />
             </button>
             <div className="pcard-text">
               <p className="meta">AI · Personal project · In progress</p>
@@ -209,8 +236,8 @@ export default function Projects() {
               </div>
               <Flow steps={[["React Native · React + TypeScript", "iPhone and web apps"], ["FastAPI", "the API the apps call"], ["CrewAI agents", "Growth Strategist, Caption Writer"], ["Supabase Postgres + pgvector", "data and RAG memory"]]} />
               <div className="btns">
-                <button type="button" className="b b-lilac" onClick={() => setDiagram(diagramSets.glow)}>◧ Architecture diagrams</button>
-                <span className="b b-soon" aria-disabled="true">↗ Live app · soon</span>
+                <button type="button" className="b b-lilac" onClick={() => setDiagram(glowScreens)}>▣ App screens (5)</button>
+                <button type="button" className="b b-lilac-o" onClick={() => setDiagram(diagramSets.glow)}>◧ Architecture diagrams</button>
                 <span className="b b-soon" aria-disabled="true">▶ Demo video · soon</span>
               </div>
             </div>
@@ -278,7 +305,7 @@ export default function Projects() {
       </div>
 
       {video && <VideoModal video={video} onClose={() => setVideo(null)} />}
-      {diagram && <DiagramModal title={diagram.title} diagrams={diagram.list} start={0} onClose={() => setDiagram(null)} />}
+      {diagram && <DiagramModal title={diagram.title} diagrams={diagram.list} start={0} screens={diagram.screens} onClose={() => setDiagram(null)} />}
     </section>
   );
 }

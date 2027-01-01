@@ -23,6 +23,7 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 
 .site { min-height: 100vh; }
+html, body { overflow-x: clip; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
 /* header */
@@ -98,6 +99,7 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em
 button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
 .b-lilac { background: var(--lilac); color: #1B1730; }
 .b-peach { background: #f3b27a; color: #1b2a4a; }
+.b-lilac-o { background: transparent; color: var(--lilac); border: 1.5px solid var(--lilac); }
 .b-peach-o { background: transparent; color: #f3b27a; border: 1.5px solid #f3b27a; }
 .b-green { background: #3f6b3a; color: #fff; }
 .b-green-o { background: transparent; color: #1f3320; border: 1.5px solid #3f6b3a; }
@@ -188,6 +190,14 @@ button.b:hover { transform: translateY(-2px); filter: brightness(1.06); box-shad
 .modal .tabs button.on { background: #ebe2d6; color: #2a1023; }
 .diagram-full { display: block; background: #fff; border-radius: 12px; overflow: hidden; }
 .diagram-full img { width: 100%; max-height: 74vh; object-fit: contain; display: block; }
+.shot-stage { position: relative; display: flex; align-items: center; justify-content: center; background: #1a0c22; border-radius: 12px; overflow: hidden; min-height: 200px; }
+.shot { display: block; width: 100%; max-height: 74vh; object-fit: contain; animation: shot-in .35s ease; }
+.shot.phone { width: auto; max-width: 100%; }
+@keyframes shot-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.shot-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #ebe2d6; background: rgba(26,12,34,.72); color: #fff; font: 600 26px/1 var(--sans); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.shot-nav:hover, .shot-nav:focus-visible { background: #ebe2d6; color: #2a1023; }
+.shot-nav.prev { left: 12px; } .shot-nav.next { right: 12px; }
+@media (prefers-reduced-motion: reduce) { .shot { animation: none; } }
 .modal-hint { margin: 0; color: #cfc6bb; font-size: 14px; }
 
 /* about */
@@ -279,9 +289,15 @@ body { background-image: radial-gradient(45% 55% at 4% 6%, rgba(122,80,196,0.45)
 @media (prefers-reduced-motion: reduce) {
   .pcard.in:hover, .pcard.in:focus-within, .pcard.in[data-active], .pgrid:hover .pcard.in:not(:hover) { transform: none; }
 }
+/* phones and tablets: cards stay still while you scroll and read; the one you're on glows instead of growing */
 @media (hover: none) {
-  .pcard.in[data-active] { animation: card-rise .6s cubic-bezier(.2,.7,.2,1); }
-  @keyframes card-rise { 0% { transform: translateY(0) scale(1) rotateX(10deg); } 60% { transform: translateY(-30px) scale(1.055) rotateX(-3deg); } 100% { transform: translateY(-26px) scale(1.05) rotateX(0); } }
+  .pcard.in:hover, .pcard.in:focus-within, .pcard.in[data-active],
+  .pgrid:hover .pcard.in:not(:hover), .pgrid:has(.pcard[data-active]) .pcard.in:not([data-active]) { transform: none; }
+  .pgrid:hover .pcard.in:not(:hover) { filter: none; }
+  .pgrid:has(.pcard[data-active]) .pcard.in:not([data-active]) { filter: brightness(0.8) saturate(0.9); }
+  .pcard.in[data-active] { filter: none; box-shadow: 0 0 0 2px rgba(255,196,228,0.6), 0 0 38px rgba(255,140,200,0.35), 0 24px 60px rgba(8,2,18,0.7); animation: card-glow-in .7s ease; }
+  @keyframes card-glow-in { 0% { box-shadow: 0 0 0 0 rgba(255,196,228,0), 0 0 0 rgba(255,140,200,0), 0 18px 44px rgba(10,4,20,0.5); } 50% { box-shadow: 0 0 0 3px rgba(255,210,236,0.9), 0 0 60px rgba(255,140,200,0.55), 0 24px 60px rgba(8,2,18,0.7); } }
+  .srs.pcard.in[data-active] { box-shadow: 0 0 0 2px rgba(170,235,150,0.7), 0 0 38px rgba(120,220,110,0.35), 0 24px 60px rgba(8,2,18,0.7); }
 }
 @media (prefers-reduced-motion: reduce) { .pcard.in[data-active] { animation: none; } }
 /* glowing project names */
@@ -294,3 +310,8 @@ body { background-image: radial-gradient(45% 55% at 4% 6%, rgba(122,80,196,0.45)
   to { text-shadow: 0 0 10px var(--g1), 0 0 26px var(--g2), 0 0 42px var(--g2); }
 }
 @media (prefers-reduced-motion: reduce) { .pcard h3 { animation: none; text-shadow: 0 0 8px var(--g1), 0 0 20px var(--g2); } }
+@media (max-width: 700px) {
+  .modal .tabs { gap: 6px; }
+  .modal .tabs button { padding: 6px 12px; font-size: 13px; }
+  .shot-nav { width: 38px; height: 38px; font-size: 22px; }
+}

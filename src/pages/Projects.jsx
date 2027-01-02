@@ -217,8 +217,9 @@ export default function Projects() {
       <div className="pgrid">
         {show(["AI", "Backend"]) && (
           <Reveal as="article" className="pcard glow">
-            <button type="button" className="pcard-media" onClick={() => setDiagram(glowScreens)} aria-label="Open the Glowpost app screenshots">
-              <img src="/images/glowpost-screens/home-card.webp" alt="Glowpost home screen on a laptop" loading="lazy" width="960" height="600" />
+            <button type="button" className="pcard-media" onClick={() => setVideo(videos.glow)} aria-label="Play the Glowpost demo video">
+              <img src="/images/glowpost-screens/home-card.webp" alt="Demo still: the Glowpost home screen on a laptop" loading="lazy" width="960" height="600" />
+              <span className="play">▶</span>
             </button>
             <div className="pcard-text">
               <p className="meta">AI · Personal project · In progress</p>

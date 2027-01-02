@@ -141,6 +141,7 @@ const diagramSets = {
 };
 
 const videos = {
+  glow: { src: "/media/glowpost-demo.mp4", poster: "/images/glowpost-demo-cover.jpg", title: "Glowpost: demo" },
   tga: { src: "/media/teamwork-global-demo.mp4", title: "Site and workforce management platform: demo" },
   srs: { src: "/media/smart-recycler-demo.mp4", poster: "/images/srs-demo-cover.jpg", title: "Smart Recycling Sorter: demo" },
 };
@@ -230,15 +231,15 @@ export default function Projects() {
                 <li>Two offline graders that check answer quality</li>
                 <li>System, AI agent and data model designs (see the diagrams)</li>
               </ul>
-              <p className="soft-note">Next: the other planned agents, a live app and a demo video.</p>
+              <p className="soft-note">Next: the other planned agents and a live app.</p>
               <div className="mini-stats">
                 <div><Counter to={181} /><small>test cases written first</small></div>
               </div>
               <Flow steps={[["React Native · React + TypeScript", "iPhone and web apps"], ["FastAPI", "the API the apps call"], ["CrewAI agents", "Growth Strategist, Caption Writer"], ["Supabase Postgres + pgvector", "data and RAG memory"]]} />
               <div className="btns">
-                <button type="button" className="b b-lilac" onClick={() => setDiagram(glowScreens)}>▣ App screens (5)</button>
+                <button type="button" className="b b-lilac" onClick={() => setVideo(videos.glow)}>▶ Demo video (3:12)</button>
+                <button type="button" className="b b-lilac-o" onClick={() => setDiagram(glowScreens)}>▣ App screens (5)</button>
                 <button type="button" className="b b-lilac-o" onClick={() => setDiagram(diagramSets.glow)}>◧ Architecture diagrams</button>
-                <span className="b b-soon" aria-disabled="true">▶ Demo video · soon</span>
               </div>
             </div>
           </Reveal>
